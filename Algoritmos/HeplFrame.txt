@@ -1,0 +1,41 @@
+# Puntos importantes del código y resultado
+ Dataset artificial creado:
+1000 filas × 40 columnas (39 x_i + 1 target_y).
+
+-Relaciones intencionales:
+target_y se construyó solo con 7 variables:
+x_39, x_33, x_24, x_21, x_18, x_11, x_9.
+
+target_y    1.000000
+x_39        0.942469
+x_11        0.897827
+x_21        0.888316
+x_9         0.821641
+x_24        0.808002
+x_18        0.727051
+x_33        0.640828
+
+-Jerarquía de dependencias:
+Esas 7 variables dependen de otras (ej. x_11 ← x_10, x_12),
+por eso más x_i aparecen correlacionadas con target_y.
+
+- Correlaciones coherentes:
+Las 7 variables "padres" tienen alta correlación con target_y (0.64 a 0.94).
+Variables sin conexión (ej. x_1, x_2, x_29) tienen correlación ≈ 0 → ##bien.
+x_28        0.029693
+x_19        0.017836
+x_8         0.017012
+x_2         0.014956
+x_1         0.011426
+x_29        0.000077
+
+-Todos los datos son positivos:
+Se ajustaron para que el mínimo sea 0.0 → listo para modelos que requieren no negativos.
+ Guardado correctamente:
+
+Archivo: DataFrames/dataset_original.csv
+
+🚩 Señales de que algo iría MAL (para comparar después)
+Si alguna de las 7 variables clave tuviera correlación baja (< 0.5) → posible error en fórmula.
+Si variables irrelevantes (x_1, x_29, etc.) tuvieran correlación alta → posible fuga o error de asignación.
+Si target_y no aparece como 1.0 en la correlación → problema de cálculo.
